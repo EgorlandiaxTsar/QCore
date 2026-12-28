@@ -1,0 +1,4 @@
+/.idea/
+/runtime/target/
+/deployment/target/
+/qcore-parent.iml
