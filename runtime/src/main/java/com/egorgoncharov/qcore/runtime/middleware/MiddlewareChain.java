@@ -55,10 +55,11 @@ public abstract class MiddlewareChain<R, C extends AbstractContext<P>, P> {
                 });
     }
 
-    public synchronized void lock() {
-        if (this.locked) return;
+    public synchronized MiddlewareChain<R, C, P> lock() {
+        if (this.locked) return this;
         cachePrePostYield();
         this.locked = true;
+        return this;
     }
 
     protected abstract void handleAsyncFailure(Throwable failure, C context);

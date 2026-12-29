@@ -3,6 +3,7 @@ package com.egorgoncharov.qcore.runtime.connection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BiFunction;
@@ -11,6 +12,11 @@ public abstract class AbstractConnectionRegistry<K, M> implements ConnectionRegi
     private final ConcurrentHashMap<K, Entry<M>> connections = new ConcurrentHashMap<>();
 
     private record Entry<M>(M metadata, AtomicInteger refs) {
+    }
+
+    @Override
+    public Optional<M> get(K key) {
+        return Optional.ofNullable(connections.get(key)).map(m -> m.metadata).or(Optional::empty);
     }
 
     @Override

@@ -5,5 +5,5 @@ import com.egorgoncharov.qcore.runtime.context.AbstractContext;
 import io.smallrye.mutiny.Uni;
 
 public interface ContextLoader<C extends AbstractContext<P>, P, A> {
-    Uni<Result<? extends C>> loadContext(A args);
+    Uni<? extends Result<? extends C>> loadContext(A args);
 }
